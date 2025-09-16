@@ -34,6 +34,22 @@ export class VeiculosController {
     return await this.veiculosService.update(id, updateVeiculo);
   }
 
+  @Patch(':idVeiculo/addAcessorios/:acessorioId')
+  async addAcessorio(
+    @Param('idVeiculo') idVeiculo: string,
+    @Param('acessorioId') acessorioId: string,
+  ) {
+    return await this.veiculosService.addAcessorio(idVeiculo, acessorioId);
+  }
+
+  @Patch(':idVeiculo/RemoveAcessorios/:acessorioId')
+  async removeAcessorio(
+    @Param('idVeiculo') idVeiculo: string,
+    @Param('acessorioId') acessorioId: string,
+  ) {
+    return await this.veiculosService.removeAcessorio(idVeiculo, acessorioId);
+  }
+
   @Delete(':id')
   async remove(@Param('id') id: string) {
     await this.veiculosService.delete(id);

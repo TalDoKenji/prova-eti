@@ -1,9 +1,15 @@
-import { model, Schema, Types } from 'mongoose';
-import { IAcessorio } from './IAcessorio';
+import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import mongoose, { HydratedDocument } from 'mongoose';
 
-const acessorioSchema = new Schema({
-  id: { type: Types.ObjectId },
-  nome: { type: String, required: true },
-});
+export type AcessorioDocument = HydratedDocument<Acessorio>;
 
-export default model<IAcessorio>('Acessorios', acessorioSchema);
+@Schema()
+export class Acessorio {
+  @Prop()
+  nome: string;
+
+  @Prop({ type: mongoose.Schema.Types.ObjectId, ref: 'Veiculo' })
+  idVeiculo: string | undefined;
+}
+
+export const acessorioSchema = SchemaFactory.createForClass(Acessorio);

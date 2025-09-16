@@ -1,30 +1,47 @@
 import { Injectable } from '@nestjs/common';
 import { IVeiculo } from './IVeiculo';
 import { VeiculoRepository } from './veiculo.repository';
-import veiculoSchema from './veiculo.schema';
 
 @Injectable()
 export class VeiculosService {
+  constructor(private readonly veiculoRepository: VeiculoRepository) {}
+
   async create(veiculo: IVeiculo) {
-    const novoVeiculo: IVeiculo = await VeiculoRepository.create(veiculo);
+    const novoVeiculo = await this.veiculoRepository.create(veiculo);
     return novoVeiculo;
   }
 
   async findAll() {
-    const allVeiculos = await VeiculoRepository.findAll();
+    const allVeiculos = await this.veiculoRepository.findAll();
     return allVeiculos;
   }
 
   async findOne(id: string) {
-    return await VeiculoRepository.findById(id);
+    return await this.veiculoRepository.findById(id);
   }
 
   async update(id: string, updatedVeiculo: IVeiculo) {
-    const veiculo = await VeiculoRepository.update(id, updatedVeiculo);
+    const veiculo = await this.veiculoRepository.update(id, updatedVeiculo);
     return veiculo;
   }
 
+  async addAcessorio(veiculoId: string, acessorioId: string) {
+    const veiculoupdated = await this.veiculoRepository.addAcessorio(
+      veiculoId,
+      acessorioId,
+    );
+    return veiculoupdated;
+  }
+
+  async removeAcessorio(veiculoId: string, acessorioId: string) {
+    const veiculoupdated = await this.veiculoRepository.removeAcessorio(
+      veiculoId,
+      acessorioId,
+    );
+    return veiculoupdated;
+  }
+
   async delete(id: string) {
-    await veiculoSchema.deleteOne({ _id: id });
+    await this.veiculoRepository.delete(id);
   }
 }

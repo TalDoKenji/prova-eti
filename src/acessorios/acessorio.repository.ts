@@ -1,26 +1,31 @@
+import { Model } from 'mongoose';
 import { IAcessorio } from './IAcessorio';
-import acessorioSchema from './acessorio.schema';
+import { Acessorio } from './acessorio.schema';
+import { InjectModel } from '@nestjs/mongoose';
+import { Injectable } from '@nestjs/common';
 
+@Injectable()
 export class AcessorioRepository {
-  static async create(acessorio: IAcessorio): Promise<IAcessorio> {
-    return await acessorioSchema.create(acessorio);
-  }
-  static async findAll() {
-    return await acessorioSchema.find();
+  constructor(
+    @InjectModel(Acessorio.name)
+    private acessorioModel: Model<Acessorio>,
+  ) {}
+  async create(acessorio: IAcessorio): Promise<IAcessorio> {
+    return await this.acessorioModel.create(acessorio);
   }
 
   async findAll() {
-    const acessorio = await acessorioSchema.find();
+    const acessorio = await this.acessorioModel.find();
     return acessorio;
   }
 
-  static async findById(id: string) {
-    const acessorio = await acessorioSchema.findById(id);
+  async findById(id: string) {
+    const acessorio = await this.acessorioModel.findById(id);
     return acessorio;
   }
 
-  static async update(id: string, acessorio: IAcessorio) {
-    const acessorioAtualizado = await acessorioSchema.findByIdAndUpdate(
+  async update(id: string, acessorio: IAcessorio) {
+    const acessorioAtualizado = await this.acessorioModel.findByIdAndUpdate(
       id,
       acessorio,
       { new: true },
@@ -28,7 +33,7 @@ export class AcessorioRepository {
     return acessorioAtualizado;
   }
 
-  static async delete(id: string) {
-    await acessorioSchema.findByIdAndDelete(id);
+  async delete(id: string) {
+    await this.acessorioModel.findByIdAndDelete(id);
   }
 }
